@@ -1,0 +1,115 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FinCalcs - Financial Tools & News</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class', // Enable class-based dark mode
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            'brand-primary': '#3b82f6', // blue-500
+            'brand-secondary': '#eff6ff', // blue-50
+            'brand-dark': '#111827', // gray-900
+            'brand-light': '#f9fafb', // gray-50
+            'brand-accent': '#10b981', // emerald-500
+          }
+        }
+      },
+       plugins: [
+        function({ addComponents, theme }) {
+          addComponents({
+            '.prose blockquote': {
+              borderLeftColor: theme('colors.blue.500'),
+              backgroundColor: theme('colors.blue.50'),
+              color: theme('colors.gray.700'),
+              padding: '1rem',
+              borderRadius: '0.5rem',
+              fontStyle: 'normal',
+            },
+            '.dark .prose blockquote': {
+              borderLeftColor: theme('colors.blue.400'),
+              backgroundColor: theme('colors.gray.800'),
+              color: theme('colors.gray.300'),
+            },
+            '.prose a': {
+                color: theme('colors.blue.600'),
+                textDecoration: 'underline',
+            },
+            '.dark .prose a': {
+                color: theme('colors.blue.400'),
+            }
+          })
+        }
+      ]
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    /* For custom scrollbar */
+    ::-webkit-scrollbar {
+        width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        .dark & {
+            background: #2d3748;
+        }
+    }
+    ::-webkit-scrollbar-thumb {
+        background: #888;
+        border-radius: 4px;
+        .dark & {
+            background: #555;
+        }
+    }
+    ::-webkit-scrollbar-thumb:hover {
+        background: #555;
+        .dark & {
+            background: #333;
+        }
+    }
+  </style>
+</head>
+<body>
+  <div id="root"></div>
+
+  <!-- SheetJS for Excel Export -->
+  <script src="https://cdn.sheetjs.com/xlsx-latest/package/dist/xlsx.full.min.js"></script>
+
+  <!-- Main App Script -->
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://aistudiocdn.com/react@^19.1.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.1.1/",
+    "react/": "https://aistudiocdn.com/react@^19.1.1/",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.9.1",
+    "react-markdown": "https://aistudiocdn.com/react-markdown@^10.1.0",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.19.0",
+    "react-chartjs-2": "https://aistudiocdn.com/react-chartjs-2@^5.3.0",
+    "chart.js": "https://aistudiocdn.com/chart.js@^4.5.0",
+    "remark-gfm": "https://aistudiocdn.com/remark-gfm@^4.0.1",
+    "rehype-raw": "https://aistudiocdn.com/rehype-raw@^7.0.0",
+    "xlsx": "https://aistudiocdn.com/xlsx@^0.18.5"
+  }
+}
+</script>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+# Allow all search engines to crawl the entire site.
+User-agent: *
+Disallow:
+
+# Point crawlers to the sitemap for better indexing.
+Sitemap: https://www.example.com/sitemap.xml
